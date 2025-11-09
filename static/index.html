@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Invoice Reader</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: #333;
+    }
+    header {
+      text-align: center;
+      padding: 2rem 1rem 1rem 1rem;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #37474F;
+      text-shadow: 0px 2px 16px #b0e0e6;
+      animation: slideDown 1s cubic-bezier(.18,.89,.32,1.28);
+    }
+    @keyframes slideDown {
+      0% { opacity: 0; transform: translateY(-60px); }
+      100% { opacity: 1; transform: translateY(0);}
+    }
+
+    .container {
+      max-width: 550px;
+      margin: 2rem auto;
+      background: #fff;
+      box-shadow: 0 8px 32px 0 rgba(94,68,124,0.12), 0 1.5px 8px 0 rgba(114,124,174,0.16);
+      border-radius: 28px;
+      padding: 2rem;
+      animation: fadeIn 2s cubic-bezier(.44,.41,.17,.98);
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.95);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    .upload-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .upload-label {
+      font-size: 1.3rem;
+      margin-bottom: 0.7rem;
+      font-weight: 600;
+      color: #3b577c;
+      animation: floatText 2s infinite alternate cubic-bezier(.44,.41,.17,.98);
+    }
+    @keyframes floatText {
+      to { text-shadow: 0 4px 15px #74ebd5; }
+    }
+    input[type="file"] {
+      padding: 0.7rem;
+      border-radius: 12px;
+      border: 1px solid #ACB6E5;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      transition: box-shadow 0.3s;
+    }
+    input[type="file"]:hover {
+      box-shadow: 0 4px 12px #74ebd577;
+    }
+
+    button {
+      padding: 0.7rem 1.7rem;
+      background: linear-gradient(135deg, #6DD5FA 0%, #FF758C 100%);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(255,117,140,0.18);
+      transition: background 0.5s, transform 0.2s;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      transform: scale(1.07);
+    }
+
+    .output-section {
+      margin-top: 2rem;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: outputFadeIn 1.6s cubic-bezier(.18,.89,.32,1.28);
+    }
+    @keyframes outputFadeIn {
+      0% { opacity: 0; transform: translateY(60px);}
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .output-card {
+      background: linear-gradient(135deg, #fff 40%, #e5eafc 100%);
+      border: 2px solid #d6e1fa;
+      box-shadow: 0 10px 20px #ACB6E563;
+      border-radius: 18px;
+      padding: 1.7rem 1.2rem;
+      margin: 1rem 0 0 0;
+      width: 85%;
+      transition: box-shadow 0.35s;
+      font-size: 1.1rem;
+      position: relative;
+      animation: bounceIn 1.3s cubic-bezier(.44,.41,.17,.98);
+    }
+    @keyframes bounceIn {
+      0% {opacity: 0; transform: scale(0.85);}
+      50% {opacity: 1; transform: scale(1.08);}
+      100% {opacity: 1; transform: scale(1);}
+    }
+    .output-card:before {
+      content: "";
+      position: absolute;
+      top: -22px;
+      right: 32px;
+      width: 42px;
+      height: 42px;
+      background: url('https://cdn-icons-png.flaticon.com/512/2838/2838912.png') center/cover no-repeat;
+      opacity: 0.18;
+      animation: spinIcon 3s infinite linear;
+    }
+    @keyframes spinIcon {
+      100% {transform: rotate(360deg);}
+    }
+    .output-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #364f6b;
+      margin-bottom: 0.7rem;
+      letter-spacing: 0.7px;
+      border-bottom: 1px solid #e4eaf7;
+      padding-bottom: 0.3rem;
+      text-align: center;
+      animation: pulseTitle 2s infinite alternate cubic-bezier(.44,.41,.17,.98);
+    }
+    @keyframes pulseTitle {
+      to {color: #74ebd5;}
+    }
+    .output-line {
+      margin: 0.4rem 0;
+      font-size: 1.08rem;
+      color: #28446c;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      transition: color 0.35s;
+    }
+    .output-line strong {
+      color: #ff758c;
+      font-weight: 700;
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      .container {
+        max-width: 95vw;
+        padding: 1rem;
+      }
+      .output-card {
+        width: 99%;
+        font-size: 1rem;
+      }
+      header {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Smart Invoice Reader ✨</header>
+  <div class="container">
+    <form class="upload-section" id="invoiceForm" enctype="multipart/form-data">
+      <label class="upload-label" for="invoiceImage">Upload Invoice Image</label>
+      <input type="file" id="invoiceImage" name="invoiceImage" accept="image/*" required />
+      <button type="submit">Read Invoice</button>
+    </form>
+    <div class="output-section" id="outputSection">
+      <div class="output-card">
+        <div class="output-title">Extracted Invoice Details</div>
+        <div class="output-line" id="outputText"></div>
+        <div class="output-line" id="outputAmount"></div>
+        <div class="output-line" id="outputDate"></div>
+        <div class="output-line" id="outputVendor"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById('invoiceForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById('invoiceImage');
+      if (fileInput.files.length === 0) return;
+      const formData = new FormData();
+      formData.append('invoiceImage', fileInput.files[0]);
+      // Show loading animation
+      document.getElementById('outputSection').style.display = 'none';
+      let card = document.querySelector('.output-card');
+      card.style.boxShadow = '0 0 0 #ACB6E5';
+      document.getElementById('outputText').textContent = 'Extracting...';
+      document.getElementById('outputAmount').textContent = '';
+      document.getElementById('outputDate').textContent = '';
+      document.getElementById('outputVendor').textContent = '';
+      document.getElementById('outputSection').style.display = 'flex';
+
+      // Send to Flask backend
+      try {
+        const resp = await fetch('/read_invoice', {
+          method: 'POST',
+          body: formData
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          card.style.boxShadow = '0 10px 20px #ACB6E563';
+          document.getElementById('outputText').textContent = data.text ? `Full Text: ${data.text}` : "";
+          document.getElementById('outputAmount').innerHTML = data.amount ? `<strong>Amount:</strong> ${data.amount}` : "";
+          document.getElementById('outputDate').innerHTML = data.date ? `<strong>Date:</strong> ${data.date}` : "";
+          document.getElementById('outputVendor').innerHTML = data.vendor ? `<strong>Vendor:</strong> ${data.vendor}` : "";
+        } else {
+          document.getElementById('outputText').textContent = 'Failed to read invoice. Try again!';
+          card.style.boxShadow = '0 0 0 #ACB6E5';
+        }
+      } catch (err) {
+        document.getElementById('outputText').textContent = 'Error connecting to server!';
+        card.style.boxShadow = '0 0 0 #ACB6E5';
+      }
+    };
+  </script>
+</body>
+</html>
